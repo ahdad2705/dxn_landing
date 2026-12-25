@@ -346,3 +346,40 @@
             </div>
         </div>
  
+<!-- زر تشغيل التعليق الصوتي -->
+<div style="text-align:center; margin: 20px 0;">
+  <button id="voiceBtn" onclick="toggleVoice()" style="background:#d4af37; color:#063b2a; border:none; padding:12px 24px; border-radius:50px; font-family:'Cairo',sans-serif; font-weight:800; font-size:1rem; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+    🔊 استمع إلى شرح الصفحة
+  </button>
+</div>
+
+<script>
+  let isSpeaking = false;
+  function toggleVoice() {
+    const btn = document.getElementById('voiceBtn');
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      btn.textContent = '🔊 استمع إلى شرح الصفحة';
+      return;
+    }
+
+    const text = "مرحباً بك في صفحة فرصة العمل مع شركة DXN العالمية. " +
+      "هل تبحث عن زيادة دخلك الشهري وتحقيق الحرية المالية من منزلك وبأوقات مرنة؟ " +
+      "نقدم لك تسجيلاً وعضوية مجانية بالكامل، عملاً دولياً باستخدام هاتفك فقط، " +
+      "وتدريباً ودعماً مستمراً خطوة بخطوة. لا تدع الفرصة تفوتك وتواصل معنا الآن عبر الواتساب.";
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'ar-SA';
+    speech.rate = 0.95;
+
+    speech.onend = () => {
+      isSpeaking = false;
+      btn.textContent = '🔊 استمع إلى شرح الصفحة';
+    };
+
+    window.speechSynthesis.speak(speech);
+    isSpeaking = true;
+    btn.textContent = '⏹️ إيقاف الشرح الصوتي';
+  }
+</script>
